@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="lgavidiaT3.Views.vIessPrincipal"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:lgavidiaT3.ViewModels"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    Title="Ingreso de Contacto">
+
+    <!-- Estilos implícitos -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,8,0,2"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Margin" Value="0,12,0,0"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:ContactoVM/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="6">
+            <Image Source="logoiess.jpg"  HeightRequest="90" HorizontalOptions="Center"/>
+
+            <Label Text="Tipo de identificación"/>
+            <Picker ItemsSource="{Binding TiposIdentificacion}"
+              SelectedItem="{Binding Contacto.IdentificacionTipo}"/>
+
+            <Label Text="Número"/>
+            <Entry Text="{Binding Contacto.NumeroIdentificacion}" Keyboard="Numeric"/>
+
+            <Label Text="Nombres"/>
+            <Entry Text="{Binding Contacto.Nombres}"/>
+
+            <Label Text="Apellidos"/>
+            <Entry Text="{Binding Contacto.Apellidos}"/>
+
+            <Label Text="Fecha"/>
+            <!-- Aquí el truco correcto del MaximumDate -->
+            <DatePicker Date="{Binding Contacto.Fecha}"
+                  MaximumDate="{x:Static system:DateTime.Today}" />
+
+            <Label Text="Correo"/>
+            <Entry Text="{Binding Contacto.Correo}" Keyboard="Email"/>
+
+            <Label Text="Salario"/>
+            <Entry Text="{Binding Contacto.Salario}" Keyboard="Numeric"/>
+
+            <!-- Errores -->
+            <Label TextColor="Red" Text="{Binding Errores[IdentificacionTipo]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[NumeroIdentificacion]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[Nombres]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[Apellidos]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[Fecha]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[Correo]}"/>
+            <Label TextColor="Red" Text="{Binding Errores[Salario]}"/>
+
+            <Button Text="Validar y ver resumen" Clicked="OnValidarYVerResumen"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

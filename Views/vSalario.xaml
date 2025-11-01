@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="lgavidiaT3.Views.vSalario"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Resumen y Aporte IESS">
+
+    <!-- Estilos EXPLÍCITOS (con x:Key) -->
+    <ContentPage.Resources>
+        <Style x:Key="Titulo" TargetType="Label">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="Margin" Value="0,10"/>
+        </Style>
+        <Style x:Key="Dato" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+        <Style x:Key="Accion" TargetType="Button">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,14,0,0"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="4">
+            <Image Source="logoIess" HeightRequest="80" HorizontalOptions="Center"/>
+            <Label Text="Resumen del Contacto" Style="{StaticResource Titulo}"/>
+
+            <Label x:Name="lblTipo" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblNumero" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblNombres" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblApellidos" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblFecha" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblCorreo" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblSalario" Style="{StaticResource Dato}"/>
+            <Label x:Name="lblIess" Style="{StaticResource Dato}"/>
+
+            <Button Text="Exportar a TXT" Style="{StaticResource Accion}" Clicked="OnExportar"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
